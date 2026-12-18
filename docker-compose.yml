@@ -1,0 +1,106 @@
+networks:
+  dev-network:
+    external: true
+    name: dev-environment_dev-network
+  fdfs-net:
+    external: true
+    name: dev-environment_fdfs-net
+services:
+  gateway:
+    image: crpi-df33sz8qjwm37kq8.cn-beijing.personal.cr.aliyuncs.com/muzimi_play/muzimi_play_server:1.0
+    container_name: gateway_service
+    volumes:
+      - ./global.conf:/conf/global.conf:rw
+    environment:
+      - CONF_FILE=/conf/global.conf
+      - EXEC_FILE=/bin/gateway_server
+      - LISTEN_PORT=10000
+      - USER_SVC_NAME=user
+      - FILE_SVC_NAME=file
+      - VIDEO_SVC_NAME=video
+    ports:
+      - "10000:10000"
+    restart: always
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -s http://gateway:10000/" ]
+      start_period: 10s
+      retries: 10
+      interval: 5s
+    networks:
+      - dev-network
+  file:
+    image: crpi-df33sz8qjwm37kq8.cn-beijing.personal.cr.aliyuncs.com/muzimi_play/muzimi_play_server:1.0
+    container_name: file_service
+    volumes:
+      - ./global.conf:/conf/global.conf:rw
+    environment:
+      - CONF_FILE=/conf/global.conf
+      - EXEC_FILE=/bin/file_server
+      - LISTEN_PORT=10001
+      - REGISTRY_NAME=file
+      - REGISTRY_ADDR=file:10001
+    ports:
+      - "10001:10001"
+    restart: always
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -s http://file:10001/" ]
+      start_period: 10s
+      retries: 10
+      interval: 5s
+    networks:
+      - dev-network
+      - fdfs-net
+  user:
+    image: crpi-df33sz8qjwm37kq8.cn-beijing.personal.cr.aliyuncs.com/muzimi_play/muzimi_play_server:1.0
+    container_name: user_service
+    volumes:
+      - ./global.conf:/conf/global.conf:rw
+    environment:
+      - CONF_FILE=/conf/global.conf
+      - EXEC_FILE=/bin/user_server
+      - LISTEN_PORT=10002
+      - REGISTRY_NAME=user
+      - REGISTRY_ADDR=user:10002
+    ports:
+      - "10002:10002"
+    restart: always
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -s http://user:10002/" ]
+      start_period: 10s
+      retries: 10
+      interval: 5s
+    networks:
+      - dev-network
+  video:
+    image: crpi-df33sz8qjwm37kq8.cn-beijing.personal.cr.aliyuncs.com/muzimi_play/muzimi_play_server:1.0
+    container_name: video_service
+    volumes:
+      - ./global.conf:/conf/global.conf:rw
+    environment:
+      - CONF_FILE=/conf/global.conf
+      - EXEC_FILE=/bin/video_server
+      - LISTEN_PORT=10003
+      - REGISTRY_NAME=video
+      - REGISTRY_ADDR=video:10003
+    ports:
+      - "10003:10003"
+    restart: always
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -s http://video:10003/" ]
+      start_period: 10s
+      retries: 10
+      interval: 5s
+    networks:
+      - dev-network
+  transcode:
+    image: crpi-df33sz8qjwm37kq8.cn-beijing.personal.cr.aliyuncs.com/muzimi_play/muzimi_play_server:1.0
+    container_name: transcode_service
+    volumes:
+      - ./global.conf:/conf/global.conf:rw
+    environment:
+      - CONF_FILE=/conf/global.conf
+      - EXEC_FILE=/bin/transcode_server
+    restart: always
+    networks:
+      - dev-network
+      - fdfs-net
