@@ -1,0 +1,30 @@
+#include <windows.h>
+#include <commctrl.h>
+
+1 ICON "MuzimiPlay.ico"
+1 RT_MANIFEST "setup.manifest"
+
+#define IDD_SETUP        101
+#define IDC_PATH         1001
+#define IDC_BROWSE       1002
+#define IDC_PROGRESS     1003
+#define IDC_STATUS       1004
+#define IDC_LAUNCH       1005
+#define IDC_TITLE        1006
+#define IDC_PATHLABEL    1007
+
+IDD_SETUP DIALOGEX 0, 0, 380, 205
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "MuzimiPlay Setup"
+FONT 9, "Microsoft YaHei UI", 400, 0, 1
+BEGIN
+    LTEXT           "MuzimiPlay", IDC_TITLE, 20, 16, 340, 14
+    LTEXT           "Location:", IDC_PATHLABEL, 20, 44, 60, 12
+    EDITTEXT        IDC_PATH, 20, 60, 280, 20, ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse...", IDC_BROWSE, 308, 60, 52, 20
+    CONTROL         "", IDC_PROGRESS, "msctls_progress32", PBS_SMOOTH | WS_BORDER, 20, 96, 340, 16
+    LTEXT           "Ready", IDC_STATUS, 20, 118, 340, 14
+    AUTOCHECKBOX    "Launch after install", IDC_LAUNCH, 20, 140, 200, 14
+    DEFPUSHBUTTON   "Install", IDOK, 228, 170, 60, 22
+    PUSHBUTTON      "Cancel", IDCANCEL, 300, 170, 60, 22
+END
